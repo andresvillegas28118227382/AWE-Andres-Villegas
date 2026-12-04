@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .contenedor {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #999;
+        }
+
+        h1 {
+            color: #087e8b;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #087e8b;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #05545c;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Calculadora de IMC</h1>
+
+        <p>Calcula tu Índice de Masa Corporal</p>
+
+        <input type="number" id="peso"
+        placeholder="Ingresa tu peso (kg)" step="any">
+
+        <input type="number" id="estatura"
+        placeholder="Ingresa tu estatura (metros)" step="any">
+
+        <br>
+
+        <button onclick="calcularIMC()">
+            Calcular IMC
+        </button>
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <script>
+        function calcularIMC() {
+
+            let peso = parseFloat(document.getElementById("peso").value);
+            let estatura = parseFloat(document.getElementById("estatura").value);
+
+            if (peso <= 0 || estatura <= 0 ||
+                isNaN(peso) || isNaN(estatura)) {
+                document.getElementById("resultado").innerHTML =
+                    "Por favor, ingresa valores válidos.";
+                return;
+            }
+
+            let imc = peso / (estatura * estatura);
+
+            let clasificacion = "";
+
+            if (imc < 18.5) {
+                clasificacion = "Bajo peso";
+            } else if (imc < 25) {
+                clasificacion = "Peso normal";
+            } else if (imc < 30) {
+                clasificacion = "Sobrepeso";
+            } else {
+                clasificacion = "Obesidad";
+            }
+
+            document.getElementById("resultado").innerHTML =
+                "<h3>Tu resultado es:</h3>" +
+                "IMC: " + imc.toFixed(2) +
+                "<br>Clasificación: " + clasificacion;
+        }
+    </script>
+
+</body>
+</html>
